@@ -1,6 +1,9 @@
-//hallo das ist ein test fuer die ausgabe
+#include "Game.h"
+#include <conio.h>
 
-int main()
-{
-    
+int main() {
+    Game game;
+    game.run();
+    getch();
+    return 0;
 }

@@ -2,22 +2,34 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build Active File",
-            "type": "shell",
+            "type": "cppbuild",
+            "label": "C/C++: Sudoku kompilieren",
             "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
                 "-g",
-                "${file}",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\Game.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\Ranking.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\SudokuBoard.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\SudokuUI.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\main.cpp",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\sudoku.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku"
+            },
+            "problemMatcher": [
+                "$gcc"
             ],
             "group": {
                 "kind": "build",
                 "isDefault": false
             },
-            "problemMatcher": [
-                "$gcc"
-            ]
+            "detail": "Kompiliert alle Module des Sudoku-Programms."
         },
         {
             "type": "cppbuild",
@@ -40,7 +52,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Vom Debugger generierte Aufgabe."
+            "detail": "Compiler: C:\\MinGW\\bin\\g++.exe"
         }
     ]
 }

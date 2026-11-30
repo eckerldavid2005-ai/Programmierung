@@ -1,6 +1,7 @@
 {
     "version": "0.2.0",
     "configurations": [
+        
         {
             "name": "Debug aktuelle Datei",
             "type": "cppdbg",
@@ -13,7 +14,28 @@
             "externalConsole": true,
             "MIMode": "gdb",
             "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
-            "preLaunchTask": "Build Active File",
+            "preLaunchTask": "C/C++: g++.exe Aktive Datei kompilieren",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Sudoku debuggen",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku\\sudoku.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku",
+            "environment": [],
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
+            "preLaunchTask": "C/C++: Sudoku kompilieren",
             "setupCommands": [
                 {
                     "description": "Enable pretty printing",
