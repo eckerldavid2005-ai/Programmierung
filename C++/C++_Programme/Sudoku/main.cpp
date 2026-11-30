@@ -4,6 +4,6 @@
 int main() {
     Game game;
     game.run();
-    getch();
+    getch()
     return 0;
 }
