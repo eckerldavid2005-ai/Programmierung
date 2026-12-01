@@ -9,7 +9,7 @@ using namespace std;
 class Noten
 {
     private:
-        string Vorname2;
+        string Vorname;
         string Nachname;
         string Matrikelnummer;
         int PunkteproAufgabe[5];
