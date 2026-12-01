@@ -57,7 +57,7 @@ int cColor::hilfsmethode()
 void cColor::chooseColor()
 {
     cout << "Geben sie den Farbwert fuer rot ein" << endl;
-    r=hilfsmethode();
+    r=hilfsmethode();                             //r bekommt wert der hilfsmethode
 
     cout << "Geben sie den Farbwert fuer gruen ein" << endl;
     g=hilfsmethode();
@@ -76,8 +76,8 @@ int main()
     cColor schwarz;
     schwarz.display();
 
-    cColor weiss(255);                          //Aufruf des Konstruktors
-    weiss.display();
+    cColor weiss(255);                          //Aufruf des allgemeinen Konstruktors
+    weiss.display();                            //Objekt weiss für meine funktion display aus
 
     cColor gelb(0);
     gelb.display();

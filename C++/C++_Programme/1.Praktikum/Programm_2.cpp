@@ -65,9 +65,10 @@ class Polynomial
             }
         }
 
+        //const Polynomial& p: ein bereits vorhandenes Polynom wird übergeben
+        //& bedeutet dass keine Kopie sondern eine Referenz auf das Original
         Polynomial(const Polynomial& p)                 //Kopierkonstruktor der Klasse Polynomial
-                                                        //const Polynomial& p: ein bereits vorhandenes Polynom wird übergeben
-                                                        //& bedeutet dass keine Kopie sondern eine Referenz auf das Original
+        
         {
             grad_des_Polynoms = p.grad_des_Polynoms;
             Koeffizienten = new double[grad_des_Polynoms + 1];
@@ -96,12 +97,6 @@ class Polynomial
             }
             return *this;
         }
-
-
-        int getDegree();
-        double evaluate(double x);
-        void display();
-
 
         Polynomial& operator+=(const Polynomial& p)
         {
@@ -133,6 +128,9 @@ class Polynomial
         return *this;
 }
                         
+        int getDegree();
+        double evaluate(double x);
+        void display();
 
 };
 

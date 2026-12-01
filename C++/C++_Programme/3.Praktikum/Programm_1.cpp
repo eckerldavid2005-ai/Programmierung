@@ -3,7 +3,6 @@
 #include <iostream>
 #include <conio.h>
 
-
 using namespace std;
 
 class Noten
@@ -27,7 +26,7 @@ class Noten
         //Konvertierungsfunktion
         operator double();     
         //Überladener Operator
-        void print(ostream& os) const;
+        void Ausgeben(ostream& os) const;
 
 };
 
@@ -98,17 +97,22 @@ void Noten::Auswerteung()
 
 }
 
-ostream& operator<<(ostream& os, const Noten& n)
+ostream& operator<<(ostream& cout, const Noten& n)
+//cout wurde einfach so genannt es heißt normalerweise os und ist liks von <<
+//rechts von << ist klasse Noten mit n als Objekt
+//& steht für kein kopie sondern Referenz also original
+//die Funktion ruft Methode Ausgeben des Objekts n auf weil Ausgeben auf Attribute zugreifen darf
+//durch return cout kann man mehrere Sachen hintereinander schreiben im main z.B.
 {
-    n.print(os);
-    return os;
+    n.Ausgeben(cout);
+    return cout;
 }
 
-void Noten::print(ostream& os) const
+void Noten::Ausgeben(ostream& cout) const      
         {
-            os << Nachname << " " << Matrikelnummer << " ";
+            cout << Nachname << " " << Matrikelnummer << " ";
             for (int i = 0; i < 5; i++)
-                os << PunkteproAufgabe[i] << " ";
+                cout << PunkteproAufgabe[i] << " ";
         }
 
 int main()
@@ -117,7 +121,7 @@ int main()
     while(1)
     {
         char entscheidung;
-        cout << "Falls Sie fortfahen wollen druecken Sie y fals nicht n: ";
+        cout << "Falls Sie fortfahen wollen druecken Sie y falls nicht n: ";
         cin >> entscheidung;
 
         if(entscheidung=='y')
@@ -131,6 +135,8 @@ int main()
             newNoten.getPunkteproAufgabe();
 
             //Bildschirmausgabe
+            //links ostream und rechts Noten also weiß kompiler das er operator<<(cout, newNoten) 
+            //aufrufen muss
             cout << newNoten << "Durchschnitt: " << (double)newNoten << endl;
             newNoten.Auswerteung();
         }
@@ -148,6 +154,6 @@ int main()
 // TF2: y David Eckerl 54321 100 100 95 90 95 -> Durchschnitt: 96 -> Mit Bravour
 // TF3: y David Eckerl 11111 40 30 50 20 60 -> Durchschnitt: 40 -> Ohne Erfolg
 // TF4: y David Eckerl 22222 90 90 90 90 90 -> Durchschnitt: 90 -> Mit Erfolg
-// TF5: y Eva Lang 123 -> Matrikelnummer wird erneut abgefragt
-// TF6: y Eva Lang 44444 120 80 70 60 50 -> Aufgabe 1 wird erneut abgefragt
+// TF5: y David Eckerl 123 -> Matrikelnummer wird erneut abgefragt
+// TF6: y David Eckerl 44444 120 80 70 60 50 -> Aufgabe 1 wird erneut abgefragt
 // TF7: n -> Programmende
