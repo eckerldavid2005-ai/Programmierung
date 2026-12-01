@@ -136,7 +136,7 @@ int main()
         }
         else 
             {
-                break;
+                break
             }
     }
 
