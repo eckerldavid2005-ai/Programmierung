@@ -1,16 +1,18 @@
+//Benötigt Zugriff auf "Game.h" um auf Methoden und Attribute zugreifen zu können
 #include "Game.h"
 
-namespace {
+//Hilfe von KI
+//RANKING_FILE ist der Name der Konstanten und ranking.txt ist die Datei auf meinem PC
+//sie wird auf meienm PC nach beendigung des Sudokus gespeichert und enthält Name und Fehler jeder Person
 const char* const RANKING_FILE = "ranking.txt";
-}
 
 void Game::run() {
-    // 1. Rangliste laden (fehlt die Datei, startet die Rangliste leer) und Namen einlesen
+    //Rangliste Laden
     ranking.load(RANKING_FILE);
+    //Name einlesen durch Methode in UI und in playerName speichern
     playerName = ui.askPlayerName();
-    errorCount = 0;
 
-    // 2. Start-Sudoku laden und anzeigen
+    //Sudoku laden und anzeigen 
     board.loadPuzzle();
     ui.showBoard(board);
 

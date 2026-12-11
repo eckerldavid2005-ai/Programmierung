@@ -6,7 +6,8 @@
 // Gemeinsame Datentypen aller Module (nur Header, keine .cpp-Datei).
 
 // Ergebnis eines Spielzugs. Alles außer Ok zählt im Spiel als Fehler.
-enum class MoveResult {
+enum class MoveResult 
+{
     Ok,              // Zug war gültig und wurde eingetragen
     OutOfRange,      // Zeile, Spalte oder Zahl liegt nicht zwischen 1 und 9
     FixedCell,       // Das Feld ist vorgegeben und darf nicht geändert werden

@@ -12,9 +12,10 @@ class Noten
         string Nachname;
         string Matrikelnummer;
         int PunkteproAufgabe[5];
+        char Fakultaet;
         
         
-
+    //normalerweise ist auch set methoden und nicht get
     public:
         void getName();
         void getMatrikelnummer();
@@ -22,13 +23,20 @@ class Noten
         void Bildschirmausgabe();
         void AusgabePunkteproAufgabe();
         void Auswerteung();
+        void setFakultaet();
 
         //Konvertierungsfunktion
         operator double();     
         //Überladener Operator
-        void Ausgeben(ostream& os) const;
+        void Ausgeben(ostream& cout) const;        //ostream ist Datentyp von cout
 
 };
+
+void Noten::setFakultaet()
+{
+    cout << "geben sie Ihre Fakultaet ein: " << endl;
+    cin >> Fakultaet;
+}
 
 void Noten::getName()
 {
@@ -117,7 +125,7 @@ void Noten::Ausgeben(ostream& cout) const
 
 int main()
 {
-    class Noten newNoten;
+    class Noten newNoten;       //Objektvariable newNoten
     while(1)
     {
         char entscheidung;
@@ -133,6 +141,7 @@ int main()
 
             //Eingabe der Punkte pro Aufgabe
             newNoten.getPunkteproAufgabe();
+
 
             //Bildschirmausgabe
             //links ostream und rechts Noten also weiß kompiler das er operator<<(cout, newNoten) 
