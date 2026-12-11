@@ -33,6 +33,46 @@
         },
         {
             "type": "cppbuild",
+            "label": "C/C++: Sudoku mit Raylib kompilieren",
+            "command": "C:\\MinGW\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++14",
+                "-Wall",
+                "-g",
+                "-O0",
+                "-D_DEFAULT_SOURCE",
+                "-Wno-missing-braces",
+                "-DPLATFORM_DESKTOP",
+                "-IC:\\raylib\\raylib\\src",
+                "-IC:\\raylib\\raylib\\src\\external",
+                "-o",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\sudoku_raylib_debug.exe",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\src\\Ranking.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\src\\Game.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\src\\SudokuBoard.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\src\\SudokuUI.cpp",
+                "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\src\\Main.cpp",
+                "-LC:\\raylib\\raylib\\src",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "detail": "Kompiliert die Raylib-Sudoku-Quellen separat mit Debug-Symbolen."
+        },
+        {
+            "type": "cppbuild",
             "label": "C/C++: g++.exe Aktive Datei kompilieren",
             "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [

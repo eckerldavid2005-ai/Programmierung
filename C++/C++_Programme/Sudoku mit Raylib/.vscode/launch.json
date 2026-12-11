@@ -17,7 +17,7 @@
             "cwd": "${workspaceFolder}/src/tests",
             "externalConsole": true,
             "MIMode": "gdb",
-            "miDebuggerPath": "C:\\raylib\\w64devkit\\bin\\gdb.exe",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
             "preLaunchTask": "Build test_ranking"
         },
         {
@@ -30,7 +30,7 @@
             "cwd": "${workspaceFolder}/src/tests",
             "externalConsole": true,
             "MIMode": "gdb",
-            "miDebuggerPath": "C:\\TDM-GCC-64\\bin\\gdb.exe",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
             "preLaunchTask": "Build test_ui"
         },
       //bis hier hin claude
@@ -40,12 +40,16 @@
           "name": "Debug",
           "type": "cppdbg",
           "request": "launch",
-          "program": "${workspaceFolder}/${fileBasenameNoExtension}",
-          //"program": "${workspaceFolder}/build/Sudoku.exe",
+          "program": "${workspaceFolder}\\sudoku_raylib_debug.exe",
           "args": [],
           "stopAtEntry": false,
           "cwd": "${workspaceFolder}",
-          "environment": [],
+          "environment": [
+            {
+              "name": "PATH",
+              "value": "C:\\MinGW\\bin;${workspaceFolder}\\lib;${env:PATH}"
+            }
+          ],
           "externalConsole": false,
           "MIMode": "gdb",
           "setupCommands": [
@@ -56,7 +60,7 @@
             }
           ],
           "windows": {
-            "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
           },
           "osx": {
             "MIMode": "lldb"
@@ -73,13 +77,17 @@
           "args": [],
           "stopAtEntry": false,
           "cwd": "${workspaceFolder}",
-          "environment": [],
+          "environment": [
+            {
+              "name": "PATH",
+              "value": "C:\\MinGW\\bin;${workspaceFolder}\\lib;${env:PATH}"
+            }
+          ],
           "externalConsole": false,
-          "program": "${workspaceFolder}/${fileBasenameNoExtension}",
+          "program": "${workspaceFolder}\\sudoku_raylib.exe",
           "MIMode": "gdb",
           "windows": {
-            "program": "${workspaceFolder}/${fileBasenameNoExtension}.exe",
-            "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe"
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe"
           },
           "osx": {
             "MIMode": "lldb"

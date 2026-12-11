@@ -3,42 +3,41 @@
 
 //Hilfe von KI
 //RANKING_FILE ist der Name der Konstanten und ranking.txt ist die Datei auf meinem PC
-//sie wird auf meienm PC nach beendigung des Sudokus gespeichert und enthält Name und Fehler jeder Person
+//sie wird nach Beendigung des Sudokus gespeichert und enthält Name und Fehler jeder Person
 const char* const RANKING_FILE = "ranking.txt";
 
 void Game::run() {
-    //Rangliste Laden
+    //Rangliste laden
     ranking.load(RANKING_FILE);
-    //Name einlesen durch Methode in UI und in playerName speichern
+    //Name durch Methode in der UI einlesen und in playerName speichern
     playerName = ui.askPlayerName();
 
-    //Sudoku laden und anzeigen 
+    //Sudoku laden und anzeigen
     board.loadPuzzle();
     ui.showBoard(board);
 
-    // 3. Spielschleife
+    //Spielschleife
     while (true) {
         int row = 0;
         int col = 0;
         int number = 0;
 
         if (!ui.readMove(row, col, number)) {
-            ui.showMessage("Spiel beendet. Es wird kein Ergebnis gespeichert.");
-            return;
+            return;  //Spieler hat abgebrochen, es wird kein Ergebnis gespeichert
         }
 
         const MoveResult result = board.setCell(row, col, number);
-        ui.showMoveResult(result);
+        ui.showMoveResult(result);  //zeigt den Grund an, z.B. "kommt in dieser Zeile bereits vor"
 
         if (result != MoveResult::Ok) {
             ++errorCount;
-            ui.showMessage("Fehler bisher: " + std::to_string(errorCount));
+            ui.setErrorCount(errorCount);  //Anzeige und Game zeigen dieselbe Zahl
             continue;
         }
 
         ui.showBoard(board);
 
-        // 4. Gewinnbedingung nach jedem gültigen Zug prüfen
+        //Gewinnbedingung nach jedem gültigen Zug prüfen
         if (board.isSolved()) {
             ui.showWin(playerName, errorCount);
             ranking.add(playerName, errorCount);

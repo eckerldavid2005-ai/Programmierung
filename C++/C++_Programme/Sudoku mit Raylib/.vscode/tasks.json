@@ -8,7 +8,7 @@
         {
             "label": "Build test_ranking",
             "type": "shell",
-            "command": "g++",
+            "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [
                 "-std=c++17",
                 "-g",
@@ -20,7 +20,7 @@
             ],
             "options": {
                 "env": {
-                    "PATH": "C:\\raylib\\w64devkit\\bin;${env:PATH}"
+                    "PATH": "C:\\MinGW\\bin;${env:PATH}"
                 }
             },
             "problemMatcher": ["$gcc"],
@@ -29,7 +29,7 @@
         /*{
             "label": "Build test_ui",
             "type": "shell",
-            "command": "g++",
+            "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [
                 "-std=c++17",
                 "-g",
@@ -42,7 +42,7 @@
             ],
             "options": {
                 "env": {
-                    "PATH": "C:\\raylib\\w64devkit\\bin;${env:PATH}"
+                    "PATH": "C:\\MinGW\\bin;${env:PATH}"
                 }
             },
             "problemMatcher": ["$gcc"],
@@ -94,36 +94,33 @@
         {
             "label": "build debug",
             "type": "process",
-            "command": "make",
+            "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [
-                "PLATFORM=PLATFORM_DESKTOP",
-                "BUILD_MODE=DEBUG"
-            ],
-            "windows": {
-                "command": "C:/raylib/w64devkit/bin/mingw32-make.exe",
-                "args": [
-                    "RAYLIB_PATH=C:/raylib/raylib",
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "OBJS=src/*.cpp",
-                    "BUILD_MODE=DEBUG"
-                ]
+                "-std=c++14",
+                "-Wall",
+                "-g",
+                "-O0",
+                "-D_DEFAULT_SOURCE",
+                "-Wno-missing-braces",
+                "-DPLATFORM_DESKTOP",
+                "-I${workspaceFolder}\\src",
+                "-IC:\\raylib\\raylib\\src",
+                "-IC:\\raylib\\raylib\\src\\external",
+                "-o",
+                "${workspaceFolder}\\sudoku_raylib_debug.exe",
+                "${workspaceFolder}\\src\\Game.cpp",
+                "${workspaceFolder}\\src\\Main.cpp",
+                "${workspaceFolder}\\src\\Ranking.cpp",
+                "${workspaceFolder}\\src\\SudokuBoard.cpp",
+                "${workspaceFolder}\\src\\SudokuUI.cpp",
+                "-LC:\\raylib\\raylib\\src",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
             },
-            "osx": {
-                "args": [
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "OBJS=src/*.cpp",
-                    "BUILD_MODE=DEBUG"
-                ]
-            },
-            "linux": {
-                "args": [
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "DESTDIR=/home/linuxbrew/.linuxbrew",
-                    "RAYLIB_LIBTYPE=SHARED",
-                    "EXAMPLE_RUNTIME_PATH=/home/linuxbrew/.linuxbrew/lib",
-                    "OBJS=src/*.cpp",
-                    "BUILD_MODE=DEBUG"
-                ]
+            "options": {
+                "cwd": "${workspaceFolder}"
             },
             "group": {
                 "kind": "build",
@@ -136,32 +133,32 @@
         {
             "label": "build release",
             "type": "process",
-            "command": "make",
+            "command": "C:\\MinGW\\bin\\g++.exe",
             "args": [
-                "PLATFORM=PLATFORM_DESKTOP"
-            ],
-            "windows": {
-                "command": "C:/raylib/w64devkit/bin/mingw32-make.exe",
-                "args": [
-                    "RAYLIB_PATH=C:/raylib/raylib",
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "OBJS=src/*.cpp"
-                ]
+                "-std=c++14",
+                "-Wall",
+                "-O2",
+                "-D_DEFAULT_SOURCE",
+                "-Wno-missing-braces",
+                "-DPLATFORM_DESKTOP",
+                "-I${workspaceFolder}\\src",
+                "-IC:\\raylib\\raylib\\src",
+                "-IC:\\raylib\\raylib\\src\\external",
+                "-o",
+                "${workspaceFolder}\\sudoku_raylib.exe",
+                "${workspaceFolder}\\src\\Game.cpp",
+                "${workspaceFolder}\\src\\Main.cpp",
+                "${workspaceFolder}\\src\\Ranking.cpp",
+                "${workspaceFolder}\\src\\SudokuBoard.cpp",
+                "${workspaceFolder}\\src\\SudokuUI.cpp",
+                "-LC:\\raylib\\raylib\\src",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
             },
-            "osx": {
-                "args": [
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "OBJS=src/*.cpp"
-                ]
-            },
-            "linux": {
-                "args": [
-                    "PROJECT_NAME=${fileBasenameNoExtension}",
-                    "DESTDIR=/home/linuxbrew/.linuxbrew",
-                    "RAYLIB_LIBTYPE=SHARED",
-                    "EXAMPLE_RUNTIME_PATH=/home/linuxbrew/.linuxbrew/lib",
-                    "OBJS=src/*.cpp"
-                ]
+            "options": {
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"
@@ -170,7 +167,7 @@
                 "kind": "build",
                 "isDefault": false
             },
-            "detail": "compiler: C:\\raylib\\w64devkit\\bin\\g++.exe"
+            "detail": "compiler: C:\\MinGW\\bin\\g++.exe"
         },
         {
             "type": "cppbuild",

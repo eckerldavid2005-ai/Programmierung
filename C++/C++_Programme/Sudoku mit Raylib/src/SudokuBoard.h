@@ -1,5 +1,7 @@
-// STUB nur zum Testen von SudokuUI, bis Martins echtes SudokuBoard fertig ist.
+// SudokuBoard.h
+// Spielfeld und Sudoku-Regeln. Zeile und Spalte zaehlen von 1 bis 9.
 #pragma once
+
 #include "Types.h"
 
 class SudokuBoard {
@@ -11,6 +13,7 @@ public:
     MoveResult checkMove(int row, int col, int number) const;
     MoveResult setCell(int row, int col, int number);
     bool isSolved() const;
+
 private:
     int board[9][9];
     bool fixedCells[9][9];

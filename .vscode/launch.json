@@ -43,6 +43,32 @@
                     "ignoreFailures": true
                 }
             ]
+        },
+        {
+            "name": "Sudoku mit Raylib debuggen",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\sudoku_raylib_debug.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib",
+            "environment": [
+                {
+                    "name": "PATH",
+                    "value": "C:\\MinGW\\bin;${workspaceFolder}\\C++\\C++_Programme\\Sudoku mit Raylib\\lib;${env:PATH}"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:\\MinGW\\bin\\gdb.exe",
+            "preLaunchTask": "C/C++: Sudoku mit Raylib kompilieren",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
         }
     ]
 }

@@ -125,8 +125,13 @@ bool confirmPressed() {
 
 // Liefert 1..9 wenn eine Zahlentaste gedrueckt wurde, sonst 0.
 int pressedNumber() {
+    int character = GetCharPressed();
+    if (character >= '1' && character <= '9') {
+        return character - '0';
+    }
+
     for (int n = 1; n <= 9; ++n) {
-        if (IsKeyPressed(KEY_ZERO + n) || IsKeyPressed(KEY_KP_0 + n)) {
+        if (IsKeyPressed(KEY_KP_0 + n)) {
             return n;
         }
     }
@@ -422,6 +427,10 @@ bool SudokuUI::readMove(int& row, int& col, int& number) {
             if (CheckCollisionPointRec(m, boardRect)) {
                 selCol = static_cast<int>((m.x - BOARD_X) / CELL) + 1;
                 selRow = static_cast<int>((m.y - BOARD_Y) / CELL) + 1;
+                if (selCol < 1) selCol = 1;
+                if (selCol > 9) selCol = 9;
+                if (selRow < 1) selRow = 1;
+                if (selRow > 9) selRow = 9;
             } else if (CheckCollisionPointRec(m, quitButton())) {
                 return false;
             }
