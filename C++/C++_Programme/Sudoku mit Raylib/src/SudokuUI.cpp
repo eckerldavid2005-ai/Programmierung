@@ -123,9 +123,15 @@ bool confirmPressed() {
            IsKeyPressed(KEY_SPACE) || IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
-// Liefert 1..9 wenn eine Zahlentaste gedrueckt wurde, sonst 0.
+
+// Liefert 1..9 für Zahlentasten, 0 für Leeren (Rücktaste, Entf, 0), -1 wenn nichts gedrückt wurde.
 int pressedNumber() {
+    if (IsKeyPressed(KEY_BACKSPACE) || IsKeyPressed(KEY_DELETE) || IsKeyPressed(KEY_KP_0)) {
+        return 0;
+    }
+
     int character = GetCharPressed();
+    if (character == '0') return 0;
     if (character >= '1' && character <= '9') {
         return character - '0';
     }
@@ -135,7 +141,7 @@ int pressedNumber() {
             return n;
         }
     }
-    return 0;
+    return -1;
 }
 
 void drawConfetti(double t) {
@@ -408,6 +414,46 @@ std::string SudokuUI::askPlayerName() const {
     return "Spieler";
 }
 
+// ----------------------------------------------------------------------------
+// askDifficulty: Schwierigkeitsgrad waehlen (Button anklicken oder Taste 1, 2, 3)
+// ----------------------------------------------------------------------------
+Difficulty SudokuUI::askDifficulty() const {
+// Drei Buttons untereinander. Ein Rectangle ist {x, y, Breite, Hoehe} in Pixeln.
+Rectangle buttons[3] = {{300, 250, 200, 60}, {300, 330, 200, 60}, {300, 410, 200,
+60}};
+const char* names[3] = {"1 - Leicht", "2 - Mittel", "3 - Schwer"};
+Difficulty levels[3] = {Difficulty::Easy, Difficulty::Medium, Difficulty::Hard};
+while (!WindowShouldClose()) {
+Vector2 mouse = GetMousePosition();
+// Pruefen, ob ein Button angeklickt oder die passende Zifferntaste gedrueckt wurde
+for (int i = 0; i < 3; ++i) {
+bool clicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+CheckCollisionPointRec(mouse, buttons[i]);
+bool keyPressed = IsKeyPressed(KEY_ONE + i) || IsKeyPressed(KEY_KP_1
++ i);
+if (clicked || keyPressed) {
+return levels[i];
+}
+}
+// Bildschirm zeichnen
+BeginDrawing();
+ClearBackground(RAYWHITE);
+DrawText("Schwierigkeit waehlen", 230, 150, 40, BLACK);
+for (int i = 0; i < 3; ++i) {
+bool hover = CheckCollisionPointRec(mouse, buttons[i]); // Maus ueber dem Button?
+DrawRectangleRec(buttons[i], hover ? SKYBLUE : LIGHTGRAY);
+DrawRectangleLines(static_cast<int>(buttons[i].x),
+static_cast<int>(buttons[i].y),
+static_cast<int>(buttons[i].width),
+static_cast<int>(buttons[i].height), GRAY);
+DrawText(names[i], static_cast<int>(buttons[i].x) + 40,
+static_cast<int>(buttons[i].y) + 18, 26, BLACK);
+}
+EndDrawing();
+}
+return Difficulty::Medium; // Fenster wurde geschlossen: Standardwert
+}
+
 bool SudokuUI::readMove(int& row, int& col, int& number) {
     while (!closed) {
         if (WindowShouldClose()) {
@@ -452,7 +498,7 @@ bool SudokuUI::readMove(int& row, int& col, int& number) {
 
         // Zahl eingeben
         const int n = pressedNumber();
-        if (n != 0) {
+        if (n != -1) {
             if (selRow == 0) {
                 statusText = "Bitte zuerst ein Feld anklicken.";
                 statusKind = 2;

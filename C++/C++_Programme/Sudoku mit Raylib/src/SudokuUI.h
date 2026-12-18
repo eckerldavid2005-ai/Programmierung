@@ -25,6 +25,9 @@ public:
     // Namenseingabe im Fenster (Enter oder Button bestaetigt).
     std::string askPlayerName() const;
 
+    //zeigt drei Buttons zur einstellung der schwierigkeit
+    Difficulty askDifficulty() const;
+
     // Wartet auf Mausklick + Zahl (1-9) oder Pfeiltasten + Zahl.
     // Rueckgabe false: Spieler beendet (Esc, Button oder Fenster schliessen).
     bool readMove(int& row, int& col, int& number);

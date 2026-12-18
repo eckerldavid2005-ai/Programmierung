@@ -13,7 +13,7 @@ void Game::run() {
     playerName = ui.askPlayerName();
 
     //Sudoku laden und anzeigen
-    board.loadPuzzle();
+    board.generatePuzzle(ui.askDifficulty());
     ui.showBoard(board);
 
     //Spielschleife

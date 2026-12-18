@@ -77,12 +77,16 @@ bool SudokuBoard :: isFixed(int row, int col) const
 // Prüft einen Zug, ohne das Spielfeld zu verändern.
 MoveResult SudokuBoard :: checkMove(int row, int col, int number) const
 {
-    if (!inRange(row) || !inRange(col) || !inRange(number)) return MoveResult::OutOfRange;
+    // number 0 bedeutet: Feld leeren
+    if (!inRange(row) || !inRange(col) || number < 0 || number > 9) return MoveResult::OutOfRange;
 
     const int r = row - 1;
     const int c = col - 1;
 
     if (fixedCells[r][c]) return MoveResult::FixedCell;
+
+    // Leeren ist immer erlaubt (bei vorgegebenen Feldern schon oben abgewiesen)
+    if (number == 0) return MoveResult::Ok;
 
     // Das Feld selbst wird übersprungen, damit eine Zahl überschrieben werden kann.
     for (int i = 0; i < 9; ++i) {
